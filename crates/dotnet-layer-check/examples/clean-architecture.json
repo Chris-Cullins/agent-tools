@@ -1,0 +1,33 @@
+{
+  "mode": "horizontal-layers",
+  "layers": [
+    {
+      "name": "Domain",
+      "projects": ["*.Domain", "*.Core"],
+      "namespaces": ["*.Domain", "*.Core"],
+      "can_depend_on": []
+    },
+    {
+      "name": "Application",
+      "projects": ["*.Application", "*.UseCases"],
+      "namespaces": ["*.Application", "*.UseCases"],
+      "can_depend_on": ["Domain"]
+    },
+    {
+      "name": "Infrastructure",
+      "projects": ["*.Infrastructure", "*.Persistence", "*.Data"],
+      "namespaces": ["*.Infrastructure", "*.Persistence", "*.Data"],
+      "can_depend_on": ["Domain", "Application"]
+    },
+    {
+      "name": "Presentation",
+      "projects": ["*.Web", "*.Api", "*.UI"],
+      "namespaces": ["*.Web", "*.Api", "*.UI"],
+      "can_depend_on": ["Application", "Infrastructure"]
+    }
+  ],
+  "rules": {
+    "enforce_direction": true,
+    "exceptions": []
+  }
+}

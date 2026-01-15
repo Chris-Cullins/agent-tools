@@ -1,0 +1,16 @@
+mode: vertical-slices
+slices:
+  - Users
+  - Orders
+  - Billing
+  - Inventory
+shared:
+  - Common
+  - Infrastructure
+  - Shared
+rules:
+  slice_isolation: true
+  allow_cross_slice:
+    - "*.Contracts"
+    - "*.Events"
+    - "*.Dtos"

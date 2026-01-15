@@ -5,8 +5,9 @@ usage() {
   cat <<'USAGE'
 Usage: install.sh [--prefix DIR] [--destdir DIR]
 
-Builds the ast-find and web-get binaries in release mode and installs them
-into DIR/bin (default: /usr/local/bin). Use --destdir for packaging workflows.
+Builds the ast-find, web-get, and dotnet-layer-check binaries in release mode
+and installs them into DIR/bin (default: /usr/local/bin). Use --destdir for
+packaging workflows.
 USAGE
 }
 
@@ -41,7 +42,7 @@ done
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$SCRIPT_DIR"
 
-CARGO_CMD=(cargo build --locked --release -p ast-find -p web-get --manifest-path "$PROJECT_ROOT/Cargo.toml")
+CARGO_CMD=(cargo build --locked --release -p ast-find -p web-get -p dotnet-layer-check --manifest-path "$PROJECT_ROOT/Cargo.toml")
 
 echo "==> Building release binaries"
 "${CARGO_CMD[@]}"
@@ -49,7 +50,7 @@ echo "==> Building release binaries"
 BIN_DIR="$DESTDIR$PREFIX/bin"
 mkdir -p "$BIN_DIR"
 
-for bin in ast-find web-get; do
+for bin in ast-find web-get dotnet-layer-check; do
   SRC="$PROJECT_ROOT/target/release/$bin"
   if [[ ! -x "$SRC" ]]; then
     echo "Expected binary not found: $SRC" >&2
