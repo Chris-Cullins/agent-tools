@@ -1,0 +1,23 @@
+{
+  "mode": "custom",
+  "rules": [
+    {
+      "from": "*.Web",
+      "to": "*.Data",
+      "allowed": false,
+      "reason": "Web layer should not directly access data layer"
+    },
+    {
+      "from": "*.Domain",
+      "to": "*.Infrastructure",
+      "allowed": false,
+      "reason": "Domain should not depend on infrastructure concerns"
+    },
+    {
+      "from": "*",
+      "to": "*.Legacy",
+      "allowed": false,
+      "reason": "No new dependencies on legacy code allowed"
+    }
+  ]
+}

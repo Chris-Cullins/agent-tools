@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/ast-find", "crates/web-get", "crates/common"]
+members = ["crates/ast-find", "crates/web-get", "crates/common", "crates/dotnet-layer-check"]
 resolver = "2"
 
 [workspace.package]
